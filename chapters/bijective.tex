@@ -890,13 +890,13 @@ Given a box \(u = (j, r)\), let \(s_i \cdot u = (s_i(j), r)\) be the box obtaine
     Let \(\chi_S(x)\) be the indicator function that is \(1\) if \(x \in S\) and \(0\) otherwise.
     Therefore, for both quantities, the contribution from \(j < i\) is
     \begin{equation*}
-        \chi_{\interval{r-1, \alpha_i - 1}}(\alpha_j) + \chi_{\interval{r', \alpha_{i+1} - 1}}(\alpha_j) =
-        \chi_{\interval{r-1, \alpha_{i+1} - 1}}(\alpha_j) + \chi_{\interval{r', \alpha_i - 1}}(\alpha_j),
+        \chi_{\interval{r-1, \alpha_i - 1}}(\alpha_j) + \chi_{\interval{r' - 1, \alpha_{i+1} - 1}}(\alpha_j) =
+        \chi_{\interval{r-1, \alpha_{i+1} - 1}}(\alpha_j) + \chi_{\interval{r' - 1, \alpha_i - 1}}(\alpha_j),
     \end{equation*}
     the contribution from \(j > i+1\) is
     \begin{equation*}
-        \chi_{\interval{r, \alpha_i}}(\alpha_j) + \chi_{\interval{r' - 1, \alpha_{i+1}}}(\alpha_j) =
-        \chi_{\interval{r', \alpha_i}}(\alpha_j) + \chi_{\interval{r - 1, \alpha_{i+1}}}(\alpha_j),
+        \chi_{\interval{r, \alpha_i}}(\alpha_j) + \chi_{\interval{r', \alpha_{i+1}}}(\alpha_j) =
+        \chi_{\interval{r', \alpha_i}}(\alpha_j) + \chi_{\interval{r, \alpha_{i+1}}}(\alpha_j),
     \end{equation*}
     and the combined contribution from \(j = i\) and \(j = i+1\) is one.
     Hence, all three quantities are equal.
@@ -991,7 +991,7 @@ We provide an alternative proof using the block structure algorithm, which is sp
     In this case, we \vocab{assign} row \(r\) to the block \(B_2\), which is the block that determines the swapping behavior of row \(r-1\).
 
     Second, assume rows \(r-1\) and \(r\) are intertwined in \(T\), meaning that both rows belong to the same block \(B\), and that \(\ind{a, c} + \ind{b, d} + \ind{a, d} + \ind{b, c}\) is odd.
-    we have \(\ind{a, c} = \ind{b, d}\).
+    If row \(r\) is balanced with respect to \(T\), we have \(\ind{a, c} = \ind{b, d}\).
     Using the fact that \(\ind{a, c} + \ind{b, d} + \ind{a, d} + \ind{b, c}\) is odd,
     we can conclude that \(\ind{a, b} = \ind{c, d}\) in this case, that is, \(\ind{r} = \ind{r-1}\).
     If row \(r\) is left-unbalanced with respect to \(T\), meaning that only \((i, r)\) is a descent of \(T\) (equivalently \(\ind{a, c} = 1\) and \(\ind{b, d} = 0\)), then we have
@@ -1404,7 +1404,7 @@ We provide an alternative proof using the block-by-block algorithm.
     which agrees with the first case of the theorem.
 
     Lastly, it might be that the bottommost block \(B = [1, r_2]\) is also the topmost block.
-    We omit the details, whose change from the details in the proof of \Cref{thm:phi-maj-inv} are analogous to the changes above: if \(\chi{c, d} = 1\), then there is one extra left-unbalanced row contributing \(L + 1\) to \(\maj(T) - \maj(U)\); and if \(\chi{c, d} = 0\), then there is one extra right-unbalanced row contributing \(-(L + 1)\) to \(\maj(T) - \maj(U)\).
+    We omit the details, whose changes from the details in the proof of \Cref{thm:phi-maj-inv} are analogous to the changes above: if \(\ind{c, d} = 1\), then there is one extra right-unbalanced row contributing \(-(L + 1)\) to \(\maj(T) - \maj(U)\); and if \(\ind{c, d} = 0\), then there is one extra left-unbalanced row contributing \(L + 1\) to \(\maj(T) - \maj(U)\).
 
     Now, we analyze the inversion statistic.
     As in the proof of \Cref{thm:phi-maj-inv}, \(\left|\InversionPairs(T)\right| - \left|\InversionPairs(U)\right| = \left|\InversionPairs(T_1)\right| - \left|\InversionPairs(U_1)\right|\).
@@ -1434,16 +1434,16 @@ We provide an alternative proof using the block-by-block algorithm.
             \right).
     \end{gather*}
 
-    On the one hand, as in the proof of \Cref{thm:phi-maj-inv}, the number of inversion pairs in \(T_1\) assigned to each non-bottommost block is equal to the number of inversion pairs in \(U_1\) assigned to the same block.
+    On the one hand, as in the proof of \Cref{thm:phi-maj-inv}, the number of inversion triples in \(T_1\) assigned to each non-bottommost block is equal to the number of inversion triples in \(U_1\) assigned to the same block.
     For the bottommost block \(B = [1, r_2]\),
     the unmatched triples, \(a_1\) in \(T\) and \(b_{r_2}\) in \(U\), have different inversion types.
     If \(\ind{c, d} = 1\), corresponding to the first and second cases of the theorem,
-    then \(a_1\) is an inversion triple while \(b_{r_2}\) is not, which makes \(\left|\InversionPairs(T_1)\right| - \left|\InversionPairs(U_1)\right| = 1\).
+    then \(a_1\) is an inversion triple while \(b_{r_2}\) is not, which makes \(\inv(T_1) - \inv(U_1) = 1\).
     If \(\ind{c, d} = 0\), corresponding to the third and fourth cases of the theorem,
-    then \(a_1\) is not an inversion triple while \(b_{r_2}\) is, which makes \(\left|\InversionPairs(T_1)\right| - \left|\InversionPairs(U_1)\right| = -1\).
+    then \(a_1\) is not an inversion triple while \(b_{r_2}\) is, which makes \(\inv(T_1) - \inv(U_1) = -1\).
     In summary, we have
     \begin{equation} \label{eq:inversion-pair-difference-psi}
-        \left|\InversionPairs(T_1)\right| - \left|\InversionPairs(U_1)\right|
+        \inv(T_1) - \inv(U_1)
         =
         \begin{cases}
             1, & \text{if } \ind{{T(i,1)}, {T(i+1,1)}} = 1, \\
@@ -1468,6 +1468,30 @@ We provide an alternative proof using the block-by-block algorithm.
     Assume that the bottommost block \(B = [1, r_2]\) is not swapped between \(T\) and \(U\).
     If \(\ind{c, d} = 1\),
     which corresponds to the first case of the theorem,
+    then there is one extra right-unbalanced row \(r\) assigned to \(B\) as established above.
+    This extra right-unbalanced row \(r\) contributes \(\arm_{\alpha}'(i+1, r)\) to the sum over descents assigned to \(B\) in \(T\)
+    and contributes \(\arm_{s_i \permact \alpha}'(i+1, r)\) to the sum over descents assigned to \(B\) in \(U\).
+    Therefore, the difference in contributions from the extra right-unbalanced row is
+    \begin{multline*}
+        \arm_{\alpha}'(i+1, r)
+        -
+        \arm_{s_i \permact \alpha}'(i+1, r)
+        = \\
+        \begin{aligned}
+        &=
+        \left|\{ j < i : \alpha_j + 1 \in \interval{r, \alpha_{i+1}} \}\right| +
+        \left|\{ j > i+1 : \alpha_j \in \interval{r, \alpha_{i+1}} \}\right| \\
+        &\quad-
+        \left|\{ j < i : \alpha_j + 1 \in \interval{r, \alpha_i} \}\right| -
+        \left|\{ j > i+1 : \alpha_j \in \interval{r, \alpha_i} \}\right| \\
+        &=
+        - \left|\{ j < i : \alpha_j + 1 \in \interval{\alpha_{i+1} + 1, \alpha_i} \}\right| -
+        \left|\{ j > i+1 : \alpha_j \in \interval{\alpha_{i+1} + 1, \alpha_i} \}\right| \\
+        &= -A.
+        \end{aligned}
+    \end{multline*}
+    If \(\ind{c, d} = 0\),
+    which corresponds to the fourth case of the theorem,
     then there is one extra left-unbalanced row \(r\) assigned to \(B\) as established above.
     This extra left-unbalanced row \(r\)
     contributes \(\arm_{\alpha}'(i, r)\) to the sum over descents assigned to \(B\) in \(T\)
@@ -1489,30 +1513,6 @@ We provide an alternative proof using the block-by-block algorithm.
         \left|\{ j < i : \alpha_j + 1 \in \interval{\alpha_{i+1} + 1, \alpha_i} \}\right| +
         \left|\{ j > i+1 : \alpha_j \in \interval{\alpha_{i+1} + 1, \alpha_i} \}\right| \\
         &= A.
-        \end{aligned}
-    \end{multline*}
-    If \(\ind{c, d} = 0\),
-    which corresponds to the fourth case of the theorem,
-    then there is one extra right-unbalanced row \(r\) assigned to \(B\) as established above.
-    This extra right-unbalanced row \(r\) contributes \(\arm_{\alpha}'(i+1, r)\) to the sum over descents assigned to \(B\) in \(T\)
-    and contributes \(\arm_{s_i \permact \alpha}'(i+1, r)\) to the sum over descents assigned to \(B\) in \(U\).
-    Therefore, the difference in contributions from the extra right-unbalanced row is
-    \begin{multline*}
-        \arm_{\alpha}'(i+1, r)
-        -
-        \arm_{s_i \permact \alpha}'(i+1, r)
-        = \\
-        \begin{aligned}
-        &=
-        \left|\{ j < i : \alpha_j + 1 \in \interval{r, \alpha_{i+1}} \}\right| +
-        \left|\{ j > i+1 : \alpha_j \in \interval{r, \alpha_{i+1}} \}\right| \\
-        &\quad-
-        \left|\{ j < i : \alpha_j + 1 \in \interval{r, \alpha_i} \}\right| -
-        \left|\{ j > i+1 : \alpha_j \in \interval{r, \alpha_i} \}\right| \\
-        &=
-        - \left|\{ j < i : \alpha_j + 1 \in \interval{\alpha_{i+1} + 1, \alpha_i} \}\right| -
-        \left|\{ j > i+1 : \alpha_j \in \interval{\alpha_{i+1} + 1, \alpha_i} \}\right| \\
-        &= -A.
         \end{aligned}
     \end{multline*}
     In summary, we have
@@ -1640,7 +1640,7 @@ We have immediate corollaries of \Cref{thm:phi-maj-inv} and \Cref{thm:psi-maj-in
 
 \begin{corollary} \label{cor:psi-symcoinv}
     Assume that \(\alpha_i > \alpha_{i+1}\).
-    Let \(T \in \Fill(\alpha, \sigma)\) and \(U = \psi(T)\).
+    Let \(T \in \Fill(\alpha, \sigma)\) and \(U = \psi(T) \in \Fill(s_i \permact \alpha, \pi)\).
     Let \(L = \leg(u) = \alpha_i - \alpha_{i+1} - 1\) and \(A = \arm(u)\) for \(u = (i, \alpha_{i+1} + 1) \in \dg(\alpha)\).
     If \(\sigma_i > \sigma_{i+1}\) and \(\pi_i > \pi_{i+1}\), then
     \begin{align*}
@@ -1751,8 +1751,7 @@ Together with \(\alpha_i > \alpha_{i+1}\), we compute that in this case
 
     Second, assume \(U = \psi(T)\) and \(V = \phi(T)\).
     On the one hand, by \Cref{cor:psi-symcoinv}, \(\maj(T) = \maj(U)\) and \(\symcoinv(T) = \symcoinv(U) - 1\).
-    Since \(\twinv(\alpha, \sigma) = \twinv(s_i \permact \alpha, \sigma s_i)\),
-    Thus, \(\wt(U) = t \wt(T)\).
+    Since \(\twinv(\alpha, \sigma) = \twinv(s_i \permact \alpha, \sigma s_i)\), we have \(\coinv(T) = \coinv(U) - 1\), and thus \(\wt(U) = t \wt(T)\).
     On the other hand, by \Cref{cor:phi-symcoinv}, \(\symcoinv(T) = \symcoinv(V)\) and \(\maj(T) = \maj(V)\).
     Thus, \(\coinv(T) = \coinv(V) + \rho(\alpha, \sigma, i)\),
     and consequently \(\wt(V) = t^{-\rho(\alpha,\sigma,i)} \wt(T)\).
@@ -1797,11 +1796,11 @@ Together with \(\alpha_i > \alpha_{i+1}\), we compute that in this case
     Let \(\alpha\) be a composition such that \(\alpha_i > \alpha_{i+1}\) and \(\sigma \in \sym{n}\) such that \(\sigma_i > \sigma_{i+1}\).
     Then,
     \begin{equation} \label{eq:three-term-a-non-integral}
-        E_{\alpha}^\sigma(X;q;t)
+        E_{\alpha}^\sigma(\mathbf{x}; q, t)
         =
-        E_{s_i \permact \alpha}^{\sigma s_i}(X;q;t)
+        E_{s_i \permact \alpha}^{\sigma s_i}(\mathbf{x}; q, t)
         +
-        t^{\rho(\alpha,\sigma,i)}\frac{1-t}{1-q^{L+1}t^{A+1}}E_{s_i \permact \alpha}^\sigma(X;q;t),
+        t^{\rho(\alpha,\sigma,i)}\frac{1-t}{1-q^{L+1}t^{A+1}}E_{s_i \permact \alpha}^\sigma(\mathbf{x}; q, t),
     \end{equation}
     where \(L = \leg(u) = \alpha_i - \alpha_{i+1} - 1\) and \(A = \arm(u)\) for \(u = (i,\alpha_{i+1} +1)\in\dg(\alpha)\).
 \end{theorem}
@@ -1931,7 +1930,7 @@ Together with \(\alpha_i > \alpha_{i+1}\), we compute that in this case
     Let \(\alpha\) be a composition such that \(\alpha_i > \alpha_{i+1}\) and \(\sigma \in \sym{n}\) such that \(\sigma_i < \sigma_{i+1}\).
     Then,
     \begin{equation} \label{eq:three-term-b-non-integral}
-        E_{\alpha}^\sigma(X;q;t)=E_{s_i \permact \alpha}^{\sigma s_i}(X;q;t)+(q^{L+1}t^{A+1})t^{\rho(\alpha,\sigma,i)}\frac{1-t}{1-q^{L+1}t^{A+1}}E_{s_i \permact \alpha}^\sigma(X;q;t),
+        E_{\alpha}^\sigma(\mathbf{x}; q, t)=E_{s_i \permact \alpha}^{\sigma s_i}(\mathbf{x}; q, t)+(q^{L+1}t^{A+1})t^{\rho(\alpha,\sigma,i)}\frac{1-t}{1-q^{L+1}t^{A+1}}E_{s_i \permact \alpha}^\sigma(\mathbf{x}; q, t),
     \end{equation}
     where \(L = \leg(u) = \alpha_i - \alpha_{i+1} - 1\) and \(A = \arm(u)\) for \(u = (i,\alpha_{i+1} +1)\in\dg(\alpha)\).
 \end{theorem}

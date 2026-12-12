@@ -394,6 +394,9 @@ when the tuple \((u, v, w)\) is of type A or type B are shown in \cref{fig:tripl
 Note that if \(\alpha\) is a partition, there are no triples of type B.
 \begin{figure}[ht]
 	\centering
+	\vspace{-6pt}
+	\setlength{\abovecaptionskip}{3pt}
+	\setlength{\belowcaptionskip}{-6pt}
 	\begin{subfigure}[t]{0.46\textwidth}
 		\centering
 		\begin{ytableau}
@@ -443,10 +446,13 @@ See \cref{fig:inversion-coinversion} for an example.
 
 \begin{figure}[htbp]
     \centering
-	\ytableausetup{boxsize=0.5cm}
+	\vspace{-6pt}
+	\setlength{\abovecaptionskip}{3pt}
+	\setlength{\belowcaptionskip}{-6pt}
+	\ytableausetup{boxsize=0.31cm, smalltableaux}
 	\colorlet{inversion}{orange!50!white}
 	\colorlet{coinversion}{purple!60!white}
-	\renewcommand{\arraystretch}{1.5}
+	\renewcommand{\arraystretch}{1.05}
 	\begin{tabular}{ccccc}
 		\begin{ytableau}
 			*(coinversion) \textbf2 & *(coinversion) \textbf4 \\
@@ -478,23 +484,64 @@ See \cref{fig:inversion-coinversion} for an example.
 			3 & 1 & *(inversion) \textbf2 & *(inversion) \textbf4
 		\end{ytableau}
 		\\
-		\(\ind{2, 4, 1} = 0\)
+		{\footnotesize \(\ind{2, 4, 1} = 0\)}
 		&
-		\(\ind{1, 2, 3} = 0\)
+		{\footnotesize \(\ind{1, 2, 3} = 0\)}
 		&
-		\(\ind{1, 4, 3} = 1\)
+		{\footnotesize \(\ind{1, 4, 3} = 1\)}
 		&
-		\(\ind{2, 4, 1} = 0\)
+		{\footnotesize \(\ind{2, 4, 1} = 0\)}
 		&
-		\(\ind{4, 2, 4} = 1\)
+		{\footnotesize \(\ind{4, 2, 4} = 1\)}
+		\\[0.25em]
+		\begin{ytableau}
+			2 & 4 \\
+			1 & 2 & \none & 4 \\
+			*(inversion) \textbf3 & *(inversion) \textbf1 & 2 & 4
+		\end{ytableau}
+		&
+		\begin{ytableau}
+			2 & 4 \\
+			1 & 2 & \none & 4 \\
+			*(inversion) \textbf3 & 1 & *(inversion) \textbf2 & 4
+		\end{ytableau}
+		&
+		\begin{ytableau}
+			2 & 4 \\
+			1 & 2 & \none & 4 \\
+			*(coinversion) \textbf3 & 1 & 2 & *(coinversion) \textbf4
+		\end{ytableau}
+		&
+		\begin{ytableau}
+			2 & 4 \\
+			1 & 2 & \none & 4 \\
+			3 & *(coinversion) \textbf1 & *(coinversion) \textbf2 & 4
+		\end{ytableau}
+		&
+		\begin{ytableau}
+			2 & 4 \\
+			1 & 2 & \none & 4 \\
+			3 & *(coinversion) \textbf1 & 2 & *(coinversion) \textbf4
+		\end{ytableau}
+		\\
+		{\footnotesize \(\ind{3, 1, \infty} = 1\)}
+		&
+		{\footnotesize \(\ind{3, 2, \infty} = 1\)}
+		&
+		{\footnotesize \(\ind{3, 4, \infty} = 0\)}
+		&
+		{\footnotesize \(\ind{1, 2, \infty} = 0\)}
+		&
+		{\footnotesize \(\ind{1, 4, \infty} = 0\)}
 	\end{tabular}
 	\caption{
-		We show all five triples of
-		the filling \(T\) in \cref{fig:non-attacking-filling}.
-		The first four are of type A, and the last one is of type B.
-		There are two inversion triples (\,\raisebox{-.7ex}{\begin{tikzpicture}[x=.45cm, y=.45cm] \protect\draw[fill=orange!50!white] (0, 0) rectangle ++(1, 1); \end{tikzpicture}}\,)
-		and three coinversion triples (\,\raisebox{-.7ex}{\begin{tikzpicture}[x=.45cm, y=.45cm] \protect\draw[fill=purple!60!white] (0, 0) rectangle ++(1, 1); \end{tikzpicture}}\,),
-		which gives \(\inv(T) = 2\) and \(\coinv(T) = 3\).
+		We show all ten triples of
+		the filling \(T\) in \cref{fig:major-index}.
+		In the top row, the first four are of type A and the last one is of type B;
+		the five triples in the bottom row are degenerate triples (which must be of type A).
+		There are four inversion triples (\,\raisebox{-.7ex}{\begin{tikzpicture}[x=.45cm, y=.45cm] \protect\draw[fill=orange!50!white] (0, 0) rectangle ++(1, 1); \end{tikzpicture}}\,)
+		and six coinversion triples (\,\raisebox{-.7ex}{\begin{tikzpicture}[x=.45cm, y=.45cm] \protect\draw[fill=purple!60!white] (0, 0) rectangle ++(1, 1); \end{tikzpicture}}\,),
+		which gives \(\inv(T) = 4\) and \(\coinv(T) = 6\).
 	}
 	\label{fig:inversion-coinversion}
 \end{figure}
@@ -516,7 +563,7 @@ Let \(\InversionPairs(T)\) denote the set of inversion pairs in \(T\).
 	and such a triple is an inversion triple if and only if \(\ind{T(u), T(v)} + \ind{T(v), T(w)} - \ind{T(u), T(w)} = 1\).
 	Finally, note that \(u\) attacking \(v\) is equivalent to \(v\) attacking \(d(u)\).
 	Thus, the total number of inversion triples in \(T\) is
-	\begin{multline*}
+	{\addtolength{\jot}{9pt}\begin{multline*}
 		\sum_{u \in \dg(\alpha)} \sum_{v \in \Arm(u)} \left(\ind{T(u), T(v)} + \ind{T(v), T(\south{u})} - \ind{T(u), T(\south{u})}\right) 
 		= \\
 		\begin{aligned}
@@ -528,7 +575,7 @@ Let \(\InversionPairs(T)\) denote the set of inversion pairs in \(T\).
 		- \sum_{u \in \dg(\alpha)} \ind{T(u), T(\south{u})} \arm(u) \\
 		&= \left|\InversionPairs(T)\right| - \sum_{u \in \Des(T)} \arm(u),
 		\end{aligned}
-	\end{multline*}
+	\end{multline*}}
 	as desired.
 	There are two subtleties in the computation.
 	First, if \(u\) is in row \(1\), then \(d(u)\) is in row \(0\) and thus not in \(\dg(\alpha)\); nevertheless, since \(T(d(u)) = \infty\) by convention, we have \(\ind{T(v), T(d(u))} = 0\) and \(\ind{T(u), T(d(u))} = 0\), so the formula still holds.
@@ -536,6 +583,7 @@ Let \(\InversionPairs(T)\) denote the set of inversion pairs in \(T\).
 	nevertheless, those boxes \(w \in \dg(\alpha)\) that are not attained as the south of some \(u \in \dg(\alpha)\) have \(\leg(w) = 0\), and therefore are not included in the sum since \(\leg(w) > \leg(v) \geq 0\) cannot hold.
 \end{proof}
 
+\vspace{1.8em}
 \subsection{Augmented fillings} \label{subsec:augmented-fillings}
 
 In the context of augmented fillings,
@@ -659,6 +707,7 @@ In the augmented setting, the total number of triples in \(\adg(\alpha)\) is
 Note that this sum does not include boxes \(u\) in row \(0\).
 We remark that this sum may be different from \(\sum_{u \in \dg(\alpha)} \arm_{\dg(\alpha)}(u)\) in \eqref{eq:total-triples}, since the arm statistic for boxes in row \(1\) may be different in the two settings.
 
+{\linespread{1.08}\selectfont\addtolength{\parskip}{6pt}\addtolength{\abovedisplayskip}{6pt}\addtolength{\belowdisplayskip}{6pt}%
 Similarly to \cref{subsec:non-augmented-fillings},
 there is another interpretation of \(\inv(T)\) and \(\coinv(T)\), in terms of inversion pairs.
 An \vocab{inversion pair} in an augmented filling \(T\) is a pair \((u, v)\) of boxes with \(u \in \dg(\alpha)\) and \(v \in \adg(\alpha)\) such that \(u\) attacks \(v\) and \(\ind{T(u), T(v)} = 1\).
@@ -677,7 +726,7 @@ Let \(\InversionPairs(T)\) denote the set of inversion pairs in \(T\).
 	Such a triple is an inversion triple if and only if \(\ind{T(u), T(v)} + \ind{T(v), T(w)} - \ind{T(u), T(w)} = 1\).
 	Finally, note that \(u\) attacking \(v\) is equivalent to \(v\) attacking \(d(u)\).
 	Thus, the total number of inversion triples in \(T\) is
-	\begin{multline*}
+	{\addtolength{\jot}{12pt}\begin{multline*}
 		\sum_{u \in \dg(\alpha)} \sum_{v \in \Arm(u)} \left(\ind{T(u), T(v)} + \ind{T(v), T(\south{u})} - \ind{T(u), T(\south{u})}\right) 
 		= \\
 		\begin{aligned}
@@ -691,9 +740,10 @@ Let \(\InversionPairs(T)\) denote the set of inversion pairs in \(T\).
 		+ \sum_{\substack{v, w \text{ in row } 0 \\ v \text{ attacks } w \\ \leg(w) > \leg(v)}} \ind{T(v), T(w)} \\
 		&= \left|\InversionPairs(T)\right| - \sum_{u \in \Des(T)} \arm(u) + \left|\{(i, j) \suchthat i < j \text{ and } \alpha_i < \alpha_j \text{ and } \sigma_i > \sigma_j\}\right|,
 		\end{aligned}
-	\end{multline*}
+	\end{multline*}}
 	as desired.
 \end{proof}
+\par}
 
 \subsection{Mistaking augmented fillings for non-augmented fillings} \label{subsec:augmented-to-non-augmented}
 
@@ -924,8 +974,8 @@ We reproduce their proofs because their ideas are useful in \Cref{sec:integral-f
 	% 	\ind[,]{x, a} = \ind[,]{x, \bar{a}}.
 	% \end{equation}
 	\begin{align}
-		\ind{a, k} = \ind{\bar{a}, k} &\quad \text{for any } a \in \interval{n} \text{ and any } k \in \interval{n}_\pm, \text{ and} \label{eq:involution-property-1} \\
-		\ind{k, a} = \ind{k, \bar{a}} &\quad \text{for any } a \in \interval{n} \text{ and any } k \in \interval{n}_\pm \text{ with } |k| \neq a. \label{eq:involution-property-2}
+		\ind{k, a} = \ind{k, \bar{a}} &\quad \text{for any } a \in \interval{n} \text{ and any } k \in \interval{n}_\pm, \text{ and} \label{eq:involution-property-1} \\
+		\ind{a, k} = \ind{\bar{a}, k} &\quad \text{for any } a \in \interval{n} \text{ and any } k \in \interval{n}_\pm \text{ with } |k| \neq a. \label{eq:involution-property-2}
 	\end{align}
 
 	Given an attacking filling \(T \in \Fill[\interval{n}_\pm](\mu) \setminus \NAF[\interval{n}_\pm](\mu)\),

@@ -401,8 +401,8 @@ As a convention, we set \(\pp[\alpha_i]{i}(T) = 0\).
 		\begin{aligned}
 			\pp[0]{2}(T) &= 1,
 			& 1-\pp[0]{2}(T) &= 0, \\
-			\pp[1]{2}(T) &= \frac{1 - q^{3}t^{1}}{1 - q^{3}t^{2}},
-			& 1-\pp[1]{2}(T) &= \frac{q^{3}t^{1} - q^{3}t^{2}}{1 - q^{3}t^{2}}, \\
+			\pp[1]{2}(T) &= \frac{1 - q^{3}t^{2}}{1 - q^{3}t^{3}},
+			& 1-\pp[1]{2}(T) &= \frac{q^{3}t^{2} - q^{3}t^{3}}{1 - q^{3}t^{3}}, \\
 			\pp[2]{2}(T) &= 0,
 			& 1-\pp[2]{2}(T) &= 1, \\
 			\pp[3]{2}(T) &= 1,
@@ -415,8 +415,8 @@ As a convention, we set \(\pp[\alpha_i]{i}(T) = 0\).
 	\begin{equation*}
 		\begin{aligned}
 			\prob{2}\left(T, {\sswap[0, 0]{2}(T)}\right) &= 0, \\
-			\prob{2}\left(T, {\sswap[0, 1]{2}(T)}\right) &= \frac{q^{3}t^{1} - q^{3}t^{2}}{1 - q^{3}t^{2}}, \\
-			\prob{2}\left(T, {\sswap[0, 2]{2}(T)}\right) &= \frac{1 - q^{3}t^{1}}{1 - q^{3}t^{2}}, \\
+			\prob{2}\left(T, {\sswap[0, 1]{2}(T)}\right) &= \frac{q^{3}t^{2} - q^{3}t^{3}}{1 - q^{3}t^{3}}, \\
+			\prob{2}\left(T, {\sswap[0, 2]{2}(T)}\right) &= \frac{1 - q^{3}t^{2}}{1 - q^{3}t^{3}}, \\
 			\prob{2}\left(T, {\sswap[0, 3]{2}(T)}\right) &= 0, \\
 			\prob{2}\left(T, {\sswap[0, 4]{2}(T)}\right) &= 0.
 		\end{aligned}
@@ -757,29 +757,29 @@ yielding the decomposition
 	\begin{equation*}
 		\ind{b, a} + \ind{d, b} - \ind{b, b} - \ind{d, a} = \ind{d, b, a}.
 	\end{equation*}
-	For the major index, we have \(\maj[r + 1](T) - \maj[r + 1](U)\) equals \( (\ell+1) \ind{d, b, a}\).
+	For the major index, \(\maj[h + 1](T) - \maj[h + 1](U)\) equals \( (\ell+1) \ind{d, b, a}\).
 	For the coinversion number,
-	we have \(\coinv[r, r + 1](T) - \coinv[r, r + 1](U)\)
+	we have \(\coinv[h, h + 1](T) - \coinv[h, h + 1](U)\)
 	equals \((A + 1) \ind{d, b, a}\).
 	Finally, we have
 	\begin{equation*}
 		\left(
-			\prod_{\substack{u \in \dg[r + 1]{\alpha} \\ T(u) \neq T(\south{u})}}
+			\prod_{\substack{u \in \dg[h + 1]{\alpha} \\ T(u) \neq T(\south{u})}}
 			\frac{1 - t}{1 - q^{\leg(u)+1} t^{ \arm(u)+1}}
 		\right)
 		\big/
 		\left(
-			\prod_{\substack{u \in \dg[r + 1]{\alpha} \\ U(u) \neq U(\south{u})}}
+			\prod_{\substack{u \in \dg[h + 1]{\alpha} \\ U(u) \neq U(\south{u})}}
 			\frac{1 - t}{1 - q^{\leg(u)+1} t^{\arm(u)+1}}
 		\right)
 		= \frac{(1 - t)}{1 - q^{\ell+1}t^{A+2}},
 	\end{equation*}
-	since \(u=(i, r+1)\) is the only relevant box.
+	since \(u=(i, h+1)\) is the only relevant box.
 	Therefore, we compute
 	\begin{equation*}
-		\frac{\wtqt[r](T)}{\wtqt[r](U)} =
+		\frac{\wtqt[h](T)}{\wtqt[h](U)} =
 		q^{(\ell+1)\ind{d, b, a}} t^{(A+1)\ind{d, b, a}} \frac{(1 - t)}{1 - q^{\ell+1}t^{A+2}}
-		= \pp[r]{i}(T, U),
+		= 1 - \pp[h]{i}(U),
 	\end{equation*}
 	and thus \eqref{eq:wtqt-prob-balanced-h} holds for this case as well.
 

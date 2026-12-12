@@ -110,7 +110,7 @@ Note that \(\rev(\alpha) = w_0 \permact \alpha\).
 	\cite{Ale19} writes \(\pi \alpha\) to mean \(\pi \permact \alpha\),
 	and writes \(\pi \sigma\) to mean \(\pi \permact \sigma\),
 	interpreting \(\sigma\) as a composition,
-	which we write as a product \(\pi \sigma^{-1}\).
+	which we write as a product \(\sigma \pi^{-1}\).
 \end{remark}
 
 \section{Symmetric functions and plethystic notation}
@@ -491,18 +491,18 @@ the coefficients of \(\mathcal{E}_\alpha^\sigma(\mathbf{x}; q, t)\)
 are polynomials in \(q\) and \(t\) with integer coefficients.
 
 \begin{example}
-	Let \(n = 4\), \(\alpha = \composition{1, 0, 1, 1}\),
+	Let \(n = 4\), \(\alpha = \composition{1, 1, 0, 1}\),
 	and \(\sigma = \window{2, 4, 1, 3}\), as in \Cref{example:permuted-basement-macdonald-polynomial}.
-	We compute the normalization factor \(d_{\composition{1, 0, 1, 1}}(q, t)\) as
+	We compute the normalization factor \(d_{\composition{1, 1, 0, 1}}(q, t)\) as
 	\begin{equation*}
-		d_{\composition{1, 0, 1, 1}}(q, t)
+		d_{\composition{1, 1, 0, 1}}(q, t)
 		= (1 - q t^3)(1 - q t^2)(1 - q t).
 	\end{equation*}
-	Multiplying the permuted-basement Macdonald polynomial \(E_{\composition{1, 0, 1, 1}}^{\window{2, 4, 1, 3}}\) computed in \Cref{example:permuted-basement-macdonald-polynomial}
+	Multiplying the permuted-basement Macdonald polynomial \(E_{\composition{1, 1, 0, 1}}^{\window{2, 4, 1, 3}}\) computed in \Cref{example:permuted-basement-macdonald-polynomial}
 	by this normalization factor,
 	we obtain the integral form permuted-basement Macdonald polynomial
 	\begin{multline*}
-		\mathcal{E}_{\composition{1, 0, 1, 1}}^{\window{2, 4, 1, 3}}
+		\mathcal{E}_{\composition{1, 1, 0, 1}}^{\window{2, 4, 1, 3}}
 		=
 		x_{1} x_{2} x_{3} t(1 - t)(1 - q t^3)(1 - q t) + {} \\
 		x_{1} x_{3} x_{4} (1 - t)(1 - q t^3)(1 - q t) 
