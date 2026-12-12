@@ -486,7 +486,7 @@ See \cref{fig:inversion-coinversion} for an example.
 		&
 		\(\ind{2, 4, 1} = 0\)
 		&
-		\(\ind{4, 2, 1} = 1\)
+		\(\ind{4, 2, 4} = 1\)
 	\end{tabular}
 	\caption{
 		We show all five triples of
@@ -513,7 +513,7 @@ Let \(\InversionPairs(T)\) denote the set of inversion pairs in \(T\).
 
 \begin{proof}
 	Recall that \((u, v, w)\) forms a triple if \(v \in \Arm(u)\) and \(w = \south{u}\),
-	and such triple is an inversion triple if and only if \(\ind{T(u), T(v)} + \ind{T(v), T(w)} - \ind{T(u), T(w)} = 1\).
+	and such a triple is an inversion triple if and only if \(\ind{T(u), T(v)} + \ind{T(v), T(w)} - \ind{T(u), T(w)} = 1\).
 	Finally, note that \(u\) attacking \(v\) is equivalent to \(v\) attacking \(d(u)\).
 	Thus, the total number of inversion triples in \(T\) is
 	\begin{multline*}
@@ -532,7 +532,7 @@ Let \(\InversionPairs(T)\) denote the set of inversion pairs in \(T\).
 	as desired.
 	There are two subtleties in the computation.
 	First, if \(u\) is in row \(1\), then \(d(u)\) is in row \(0\) and thus not in \(\dg(\alpha)\); nevertheless, since \(T(d(u)) = \infty\) by convention, we have \(\ind{T(v), T(d(u))} = 0\) and \(\ind{T(u), T(d(u))} = 0\), so the formula still holds.
-	Second, not all \(w \in \dg(w)\) are attained as the south of some \(u \in \dg(\alpha)\), so changing the variable from \(u\) to \(w\) in the second sum would incorrectly account for such boxes;
+	Second, not all \(w \in \dg(\alpha)\) are attained as the south of some \(u \in \dg(\alpha)\), so changing the variable from \(u\) to \(w\) in the second sum would incorrectly account for such boxes;
 	nevertheless, those boxes \(w \in \dg(\alpha)\) that are not attained as the south of some \(u \in \dg(\alpha)\) have \(\leg(w) = 0\), and therefore are not included in the sum since \(\leg(w) > \leg(v) \geq 0\) cannot hold.
 \end{proof}
 
@@ -644,7 +644,7 @@ We define
 \[	\mathbf{x}^T = \mathbf{x}^{\content(T)} = \prod_{i} x_i^{\beta_i}. \]
 For example, the augmented filling \(T\) in \cref{fig:non-attacking-augmented-filling} has content \(\content(T) = \composition{2, 1, 1, 3, 2}\) and \(\mathbf{x}^T = \mathbf{x}^{\content(T)} = x_1^2 x_2^1 x_3^1 x_4^3 x_5^2\).
 
-The definitions of descents, and major index for augmented fillings are as in \cref{subsec:non-augmented-fillings}.
+The definitions of descents and major index for augmented fillings are as in \cref{subsec:non-augmented-fillings}.
 Note that a box \(u\) in row \(1\) can be a descent, since the label of its south \(\south{u}\) is now a basement entry (rather than \(\infty\) by convention).
 However, a box \(u\) in row \(0\) is never a descent, since its south \(d(u)\) is undefined.
 
@@ -654,7 +654,7 @@ There is no concept of a degenerate triple in augmented fillings.
 The definitions of inversion triples, coinversion triples, and the statistics \(\inv(T)\) and \(\coinv(T)\) for augmented fillings are as in \cref{subsec:non-augmented-fillings}.
 In the augmented setting, the total number of triples in \(\adg(\alpha)\) is
 \begin{equation} \label{eq:total-triples-augmented}
-	\sum_{u \in \dg(\alpha)} \arm_{\adg(\alpha)}(u)
+	\sum_{u \in \dg(\alpha)} \arm_{\adg(\alpha)}(u).
 \end{equation}
 Note that this sum does not include boxes \(u\) in row \(0\).
 We remark that this sum may be different from \(\sum_{u \in \dg(\alpha)} \arm_{\dg(\alpha)}(u)\) in \eqref{eq:total-triples}, since the arm statistic for boxes in row \(1\) may be different in the two settings.
@@ -674,7 +674,7 @@ Let \(\InversionPairs(T)\) denote the set of inversion pairs in \(T\).
 
 \begin{proof}
 	Recall that \((u, v, w)\) forms a triple if \(u \in \dg(\alpha)\), \(v \in \Arm(u)\) and \(w = \south{u}\).
-	Such triple is an inversion triple if and only if \(\ind{T(u), T(v)} + \ind{T(v), T(w)} - \ind{T(u), T(w)} = 1\).
+	Such a triple is an inversion triple if and only if \(\ind{T(u), T(v)} + \ind{T(v), T(w)} - \ind{T(u), T(w)} = 1\).
 	Finally, note that \(u\) attacking \(v\) is equivalent to \(v\) attacking \(d(u)\).
 	Thus, the total number of inversion triples in \(T\) is
 	\begin{multline*}
@@ -830,7 +830,7 @@ Note that the correction term in \eqref{eq:symcoinv-coinv} is \(\twinv(\sigma, \
 
 \subsection{Modified Macdonald polynomials \texorpdfstring{\(\tilde{H}_\mu\)}{H̃μ}} \label{subsec:modified-macdonald}
 
-Recall that the Modified Macdonald polynomials \(\tilde{H}_\mu\) are a family of polynomials indexed by partitions \(\mu\).
+Recall that the modified Macdonald polynomials \(\tilde{H}_\mu\) are a family of polynomials indexed by partitions \(\mu\).
 \citeauthor{HHL05} \cite[Theorem~2.2]{HHL05} give a combinatorial formula for \(\tilde{H}_{\mu}\) as%
 \footnote{
 	We remark that \eqref{eq:modified-macdonald-Fill} uses the skyline diagram of \(\mu\), while \cite[(14)]{HHL05} use the Ferrers diagram of \(\mu\) that corresponds to the skyline diagram of the conjugate partition \(\mu'\).
@@ -1017,7 +1017,7 @@ We reproduce their proofs because their ideas are useful in \Cref{sec:integral-f
 	\begin{equation*}
 		\maj(S) = \operatorname{amaj}(S) + \operatorname{smaj}(S).
 	\end{equation*}
-	Note that, since \(\ind{a, a} = 0\) for all \(a \in \interval{n}_\pm\), we have \(\operatorname{smaj}(|S|) = 0\) and consequently \(\operatorname{amaj}(S) = \operatorname{amaj}(|S|) = \maj(|S|)\).
+	Note that, since \(\ind{a, a} = 0\) for all \(a \in \interval{n}\), we have \(\operatorname{smaj}(|S|) = 0\) and consequently \(\operatorname{amaj}(S) = \operatorname{amaj}(|S|) = \maj(|S|)\).
 
 	We group the fillings \(S \in \NAF[\interval{n}_\pm](\mu)\) by their absolute filling \(|S|\) to rewrite \eqref{eq:J-NAF-signed} as
 	\begin{equation*}
@@ -1087,7 +1087,7 @@ We reproduce their proofs because their ideas are useful in \Cref{sec:integral-f
 \subsection{Symmetric Macdonald polynomials \texorpdfstring{\(P_\mu\)}{Pμ}}
 
 Recall that the symmetric Macdonald polynomials \(P_\mu\) are a family of polynomials indexed by partitions \(\mu\).
-The integral form Macdonald polynomials \(J_\mu\) is a scalar multiple of \(P_\mu\), with relationship given by \eqref{eq:J-algebraic-definition}:
+The integral form Macdonald polynomial \(J_\mu\) is a scalar multiple of \(P_\mu\), with relationship given by \eqref{eq:J-algebraic-definition}:
 \begin{equation*}
 	J_\mu(\mathbf{x}; q, t)
 	=
@@ -1174,7 +1174,7 @@ We nevertheless fully reproduce them below for self-containment.
 \end{proposition}
 
 \begin{proof}
-	Let \(S \in \NAF[\interval{n}_\pm](\mu, \sigma)\) be a non-attacking signed augmented filling, and let \(|S| \in \NAF[\interval{n}](\mu, \sigma)\) be the non-attacking unsigned augmented filling obtained from \(S\) by taking the absolute value of each entry.
+	Let \(S \in \NAF[\interval{n}_\pm](\alpha, \sigma)\) be a non-attacking signed augmented filling, and let \(|S| \in \NAF[\interval{n}](\alpha, \sigma)\) be the non-attacking unsigned augmented filling obtained from \(S\) by taking the absolute value of each entry.
 
 	For any triple \((u, v, w)\), since \(u\) attacks \(v\) and \(v\) attacks \(w\), the non-attacking condition forces
 	\(|S(u)| \neq |S(v)|\) and \(|S(v)| \neq |S(w)|\).
@@ -1196,42 +1196,42 @@ We nevertheless fully reproduce them below for self-containment.
 	\begin{equation*}
 		\maj(S) = \operatorname{amaj}(S) + \operatorname{smaj}(S).
 	\end{equation*}
-	Note that, since \(\ind{a, a} = 0\) for all \(a \in \interval{n}_\pm\), we have \(\operatorname{smaj}(|S|) = 0\) and consequently \(\operatorname{amaj}(S) = \operatorname{amaj}(|S|) = \maj(|S|)\).
+	Note that, since \(\ind{a, a} = 0\) for all \(a \in \interval{n}\), we have \(\operatorname{smaj}(|S|) = 0\) and consequently \(\operatorname{amaj}(S) = \operatorname{amaj}(|S|) = \maj(|S|)\).
 
-	We group the augmented fillings \(S \in \NAF[\interval{n}_\pm](\mu, \sigma)\) by their absolute augmented filling \(|S|\) to rewrite the right-hand side of \eqref{eq:calE-NAF-signed} as
+	We group the augmented fillings \(S \in \NAF[\interval{n}_\pm](\alpha, \sigma)\) by their absolute augmented filling \(|S|\) to rewrite the right-hand side of \eqref{eq:calE-NAF-signed} as
 	\begin{equation*}
-		\sum_{T \in \NAF[\interval{n}](\mu, \sigma)}
-		\sum_{\substack{S \in {\NAF[\interval{n}_\pm](\mu, \sigma)} \\ |S| = T}}
+		\sum_{T \in \NAF[\interval{n}](\alpha, \sigma)}
+		\sum_{\substack{S \in {\NAF[\interval{n}_\pm](\alpha, \sigma)} \\ |S| = T}}
 		\mkern -10mu
 		\mathbf{x}^{|S|} q^{\maj(S)} t^{\coinv(S)} (-t)^{\operatorname{neg}(S)}.
 	\end{equation*}
-	Fix a non-attacking unsigned augmented filling \(T \in \NAF[\interval{n}](\mu, \sigma)\).
+	Fix a non-attacking unsigned augmented filling \(T \in \NAF[\interval{n}](\alpha, \sigma)\).
 	Using the decompositions of \(\maj(S)\) and \(\coinv(S)\) above,
 	the inner sum corresponding to \(T\) can be rewritten as
 	\begin{equation*}
-		\sum_{\substack{S \in {\NAF[\interval{n}_\pm](\mu, \sigma)} \\ |S| = T}}
+		\sum_{\substack{S \in {\NAF[\interval{n}_\pm](\alpha, \sigma)} \\ |S| = T}}
 		\mkern -16mu
 		\mathbf{x}^{|S|} q^{\maj(S)} t^{\coinv(S)} (-t)^{\operatorname{neg}(S)}
 		= \mathbf{x}^T q^{\operatorname{maj}(T)} t^{\coinv(T)}
 		\mkern -16mu
-		\sum_{\substack{S \in {\NAF[\interval{n}_\pm](\mu, \sigma)} \\ |S| = T}}
+		\sum_{\substack{S \in {\NAF[\interval{n}_\pm](\alpha, \sigma)} \\ |S| = T}}
 		\mkern -16mu
 		q^{\operatorname{smaj}(S)} t^{\operatorname{scoinv}(S)} (-t)^{\operatorname{neg}(S)}.
 	\end{equation*}
 
-	Let \(u \in \adg(\mu, \sigma)\) such that \(u\) is in row \(0\).
+	Let \(u \in \adg(\alpha, \sigma)\) such that \(u\) is in row \(0\).
 	Then, in any signed augmented filling \(S\) with \(|S| = T\),
 	the box \(u\) does not contribute to \(\operatorname{smaj}(S)\) since there are no descents in row \(0\),
-	neither to \(\operatorname{neg}(S)\) since the basement entries are entries of \(\sigma\) and thus positive.
+	nor to \(\operatorname{neg}(S)\) since the basement entries are entries of \(\sigma\) and thus positive.
 	Moreover, there are no triples \((u, v, w)\) with \(u\) in row \(0\),
 	so there is no contribution to \(\operatorname{scoinv}(S)\) from such boxes.
 
-	Let \(u \in \dg(\mu)\) such that \(T(u) \neq T(\south{u})\).
+	Let \(u \in \dg(\alpha)\) such that \(T(u) \neq T(\south{u})\).
 	Then, in any signed augmented filling \(S\) with \(|S| = T\),
 	the box \(u\) does not contribute to \(\operatorname{smaj}(S)\), and any triple \((u, v, w)\) does not contribute to \(\operatorname{scoinv}(S)\).
 	The entry in box \(u\) contributes to \(\operatorname{neg}(S)\) if and only if \(u \in \interval{n}_-\).
 
-	Now, let \(u \in \dg(\mu)\) such that \(T(u) = T(\south{u})\),
+	Now, let \(u \in \dg(\alpha)\) such that \(T(u) = T(\south{u})\),
 	and let \(S\) be a signed augmented filling with \(|S| = T\).
 	The box \(u\) contributes to \(\operatorname{smaj}(S)\) if and only if \(\ind{S(u), S(\south{u})} = 1\),
 	which occurs if and only if \(S(u) \in \interval{n}_-\).
@@ -1242,7 +1242,7 @@ We nevertheless fully reproduce them below for self-containment.
 
 	Note that all contributions to \(\operatorname{smaj}(S)\), \(\operatorname{scoinv}(S)\), and \(\operatorname{neg}(S)\) are counted exactly once in the cases above,
 	and their contributions only depend on the sign of the entry in box \(u\).
-	Therefore, we can factor the sum over all \(S\) with \(|S| = T\) as a product over all boxes \(u \in \dg(\mu)\) (which excludes row \(0\), because there is no choice of sign and no contribution from those boxes).
+	Therefore, we can factor the sum over all \(S\) with \(|S| = T\) as a product over all boxes \(u \in \dg(\alpha)\) (which excludes row \(0\), because there is no choice of sign and no contribution from those boxes).
 	If \(T(u) \neq T(\south{u})\), the contribution from box \(u\) is
 	\begin{equation*}
 		1 + (-t) = 1 - t,
@@ -1251,22 +1251,22 @@ We nevertheless fully reproduce them below for self-containment.
 	\begin{equation*}
 		1 + q^{1 + \leg(u)} t^{\arm(u)} (-t) = 1 - q^{1 + \leg(u)} t^{1 + \arm(u)}.
 	\end{equation*}
-	Therefore, the inner sum corresponding to a fixed \(T \in \NAF[\interval{n}](\mu, \sigma)\) is
+	Therefore, the inner sum corresponding to a fixed \(T \in \NAF[\interval{n}](\alpha, \sigma)\) is
 	\begin{equation*}
-		\sum_{\substack{S \in {\NAF[\interval{n}_\pm](\mu, \sigma)} \\ |S| = T}}
+		\sum_{\substack{S \in {\NAF[\interval{n}_\pm](\alpha, \sigma)} \\ |S| = T}}
 		\mkern -10mu
 		q^{\operatorname{smaj}(S)} t^{\operatorname{scoinv}(S)} (-t)^{\operatorname{neg}(S)}
 		=
 		\mkern -10mu
-		\prod_{\substack{u \in \dg(\mu) \\ T(u) = T(\south{u})}}
+		\prod_{\substack{u \in \dg(\alpha) \\ T(u) = T(\south{u})}}
 		\mkern -18mu
 		(1 - q^{1 + \leg(u)} t^{1 + \arm(u)})
 		\mkern -10mu
-		\prod_{\substack{u \in \dg(\mu) \\ T(u) \neq T(\south{u})}}
+		\prod_{\substack{u \in \dg(\alpha) \\ T(u) \neq T(\south{u})}}
 		\mkern -18mu
 		(1 - t),
 	\end{equation*}
-	and adding over all \(T \in \NAF[\interval{n}](\mu, \sigma)\) gives the desired result.
+	and adding over all \(T \in \NAF[\interval{n}](\alpha, \sigma)\) gives the desired result.
 \end{proof}
 
 \begin{proposition} \label{prop:calE-Fill-signed}
@@ -1330,7 +1330,7 @@ We nevertheless fully reproduce them below for self-containment.
 	which implies that
 	\begin{equation*}
 		\sum_{T \in \Fill[\interval{n}_\pm](\alpha, \sigma) \setminus \NAF[\interval{n}_\pm](\alpha, \sigma)}
-		\mathbf{x}^{|T|} q^{\maj(T)} t^{\coinv(T)} (-t)^{\operatorname{neg}(T)} = 0.
+		\mathbf{x}^{|T|} q^{\maj(T)} t^{\coinv(T)} (-t)^{\operatorname{neg}(T)} = 0,
 	\end{equation*}
 	and consequently
 	\begin{equation*}

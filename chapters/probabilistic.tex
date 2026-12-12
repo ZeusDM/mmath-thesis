@@ -445,7 +445,7 @@ As a convention, we set \(\pp[\alpha_i]{i}(T) = 0\).
 	\end{equation*}
 \end{example}
 
-By construction, the \(\prob{i}\) is nonzero only for pairs of non-attacking fillings.
+By construction, \(\prob{i}\) is nonzero only for pairs of non-attacking fillings.
 \begin{proposition} \label{proposition:restrict-to-naf-naf}
 	Let \(T \in \NAF(\alpha, \sigma)\) be a non-attacking filling.
 	Let \(U \in \Fill(\alpha, \sigma s_i)\) be a filling.
@@ -474,7 +474,7 @@ By construction, the \(\prob{i}\) is nonzero only for pairs of non-attacking fil
 	thus, \(U(i, r) = T(i+1, r) \neq T(i, r+1) = U(i+1, r+1)\).
 	For \(r = h\),
 	we have \(\pp[h]{i}(T) \neq 1\),
-	so configurations of \cref{item:pp-bd} or \cref{item:pp-ac-bd} does not occur;
+	so configurations of \cref{item:pp-bd} or \cref{item:pp-ac-bd} do not occur;
 	thus, \(U(i, h) = T(i+1, h) \neq T(i+1, h+1) = U(i+1, h+1)\).
 	Therefore, \(U\) is indeed non-attacking.
 \end{proof}
@@ -547,7 +547,7 @@ Then, define
 \end{equation*}
 where \(\Des[r+1](T)=\Des(T)\cap \dg[r+1]{(\alpha)}\).
 Also, define \(\coinv[r, r+1](T)\) as
-the number of inversion triples in \(T\)
+the number of coinversion triples in \(T\)
 within the pair of rows \(r\) and \(r + 1\).
 Then, the \(r\)\textsuperscript{th} component
 of the \(q, t\)-weight
@@ -630,7 +630,7 @@ yielding the decomposition
 	Without loss of generality, assume \(b=d\),
 	since swapping \(T\) and \(U\) gives the other case.
 	By \cref{item:pp-bd}, we have
-	\(\pp[r]{i}(T) = 0\).
+	\(\pp[r]{i}(T) = 1\).
 	Moreover,
 	\begin{equation*}
 		\pp[r]{i}(U)
@@ -772,13 +772,13 @@ yielding the decomposition
 			\prod_{\substack{u \in \dg[r + 1]{\alpha} \\ U(u) \neq U(\south{u})}}
 			\frac{1 - t}{1 - q^{\leg(u)+1} t^{\arm(u)+1}}
 		\right)
-		= \frac{(1 - t)}{1 - q^{\ell+1}t^{A+1}},
+		= \frac{(1 - t)}{1 - q^{\ell+1}t^{A+2}},
 	\end{equation*}
 	since \(u=(i, r+1)\) is the only relevant box.
 	Therefore, we compute
 	\begin{equation*}
 		\frac{\wtqt[r](T)}{\wtqt[r](U)} =
-		q^{(\ell+1)\ind{d, b, a}} t^{(A+1)\ind{d, b, a}} \frac{(1 - t)}{1 - q^{\ell+1}t^{A+1}}
+		q^{(\ell+1)\ind{d, b, a}} t^{(A+1)\ind{d, b, a}} \frac{(1 - t)}{1 - q^{\ell+1}t^{A+2}}
 		= \pp[r]{i}(T, U),
 	\end{equation*}
 	and thus \eqref{eq:wtqt-prob-balanced-h} holds for this case as well.
@@ -792,12 +792,12 @@ We are now ready to prove the main result of this section, \cref{theorem:wt-prob
 
 \begin{proof}[Proof of \cref{theorem:wt-prob}]
 	Assume that \(U = \sswap[0, h]{i}(T)\) for some \(h \in \interval{0, \alpha_i}\).
-	If such \(h\) doesn't exist, then \(\prob{i}(T, U) = \prob{i}(U, T) = 0\), and the lemma holds trivially.
-	For all \(r \in \interval{h + 1, \alpha_i-1}\),
+	If such \(h\) doesn't exist, then \(\prob{i}(T, U) = \prob{i}(U, T) = 0\), and the theorem holds trivially.
+	For all \(r \in \interval{h + 1, L-1}\),
 	since the \(r\)\textsuperscript{th} and \((r+1)\)\textsuperscript{st} rows of \(T\) and \(U\) are equal,
 	we have
 	\begin{equation} \label{eq:wtqt-prob-balanced-r-large}
-		\wtqt[r](T) = \wtqt[r](U)
+		\wtqt[r](T) = \wtqt[r](U).
 	\end{equation}
 	By \cref{lemma:wtqt-prob-balanced-r}, for all \(r \in \interval{0, h-1}\), we have
 	\begin{equation} \label{eq:wtqt-prob-balanced-r-repeated}
@@ -808,16 +808,16 @@ We are now ready to prove the main result of this section, \cref{theorem:wt-prob
 		\wtqt[h](U)\left(1 - \pp[h]{i}(U)\right) = \wtqt[h](T)\left(1 - \pp[h]{i}(T)\right).
 	\end{equation}
 	Multiplying
-	\eqref{eq:wtqt-prob-balanced-r-large} for each \(r \in \interval{h + 1, \alpha_i-1}\),
+	\eqref{eq:wtqt-prob-balanced-r-large} for each \(r \in \interval{h + 1, L-1}\),
 	\eqref{eq:wtqt-prob-balanced-r-repeated} for all \(r \in \interval{0, h-1}\), and
 	\eqref{eq:wtqt-prob-balanced-h-repeated},
 	we obtain
 	\begin{equation*}
-		\left( \prod_{r = 0}^{\alpha_i-1} \wtqt[r](U) \right)
+		\left( \prod_{r = 0}^{L-1} \wtqt[r](U) \right)
 		\left( \prod_{r = 0}^{h-1} \pp[r]{i}(U) \right)
 		( 1 - \pp[h]{i}(U) )
 		=
-		\left( \prod_{r = 0}^{\alpha_i-1} \wtqt[r](T) \right)
+		\left( \prod_{r = 0}^{L-1} \wtqt[r](T) \right)
 		\left( \prod_{r = 0}^{h-1} \pp[r]{i}(T) \right)
 		( 1 - \pp[h]{i}(T) ).
 	\end{equation*}
@@ -954,9 +954,9 @@ to obtain a probabilistic bijection between
 		\end{tikzpicture}
 		\caption{
 			For each \(T \in \NAF(\composition{2, 2, 0, 1}, \window{3, 1, 2, 4}, \composition{1, 2, 0, 2})\)
-			(right, in red),
+			(left, in red),
 			and each \(U \in \NAF(\composition{2, 2, 0, 1}, \window{1, 3, 2, 4}, \composition{1, 2, 0, 2})\)
-			(left, in blue),
+			(right, in blue),
 			the label of the red arrow from \(T\) to \(U\) is the value of \(\prob{1}(T, U)\),
 			and the label of the blue arrow from \(U\) to \(T\) is the value of \(\prob{1}(U, T)\).
 			The lack of an arrow indicates that the value is zero.
@@ -1008,7 +1008,7 @@ Let's recall the statement.
 	\begin{equation*}
 		E_{\alpha}^{\sigma}(\mathbf{x}; q, t)
 		= \sum_{T \in \NAF(\alpha, \sigma)} \mkern-9mu \wt(T)
-		= \sum_{\text{compositions }\beta} \mkern-9mu x^\beta
+		= \sum_{\text{compositions }\beta} \mkern-9mu \mathbf{x}^\beta
 			\left(\sum_{T \in \NAF(\alpha, \sigma, \beta)} \mkern-9mu \wtqt(T)\right).
 	\end{equation*}
 	For each composition \(\beta = \composition{\beta_1, \ldots, \beta_n}\),
@@ -1017,10 +1017,10 @@ Let's recall the statement.
 	with respect to \(\wtqt\).
 	Hence, \cref{proposition:equal-weight-sum} implies that
 	\begin{equation*}
-		[x^\beta] E_{\alpha}^{\sigma}(\mathbf{x}; q, t)
+		[\mathbf{x}^\beta] E_{\alpha}^{\sigma}(\mathbf{x}; q, t)
 		= \sum_{T \in \NAF(\alpha, \sigma, \beta)} \mkern-9mu \wtqt(T)
 		= \sum_{U \in \NAF(\alpha, \sigma s_i, \beta)} \mkern-9mu \wtqt(U)
-		= [x^\beta] E_{\alpha}^{\sigma s_i}(\mathbf{x}; q, t),
+		= [\mathbf{x}^\beta] E_{\alpha}^{\sigma s_i}(\mathbf{x}; q, t),
 	\end{equation*}
 	and the result follows.
 \end{proof}
@@ -1048,12 +1048,12 @@ the transpositions \(s_1\) and \(s_3\):
 		\window{1, 2, 3, 4, 5, 6},
 		\window{2, 1, 3, 4, 5, 6},
 		\window{1, 2, 4, 3, 5, 6},
-		\window{4, 1, 4, 3, 5, 6}
+		\window{2, 1, 4, 3, 5, 6}
 	\}.
 \end{equation*}
 The group \(\sym{6}(\alpha)\) is generated by \(\{s_1,s_3,s_{2,5}\}\),
 where \(s_{2,5}=s_2s_3s_4s_3s_2\).
-For instance, \(\window{5, 2, 3, 4, 1, 6}\in\sym{n}(\alpha)\setminus \mathscr{C}_\alpha\).
+For instance, \(\window{5, 2, 3, 4, 1, 6}\in\sym{6}(\alpha)\setminus \mathscr{C}_\alpha\).
 
 \begin{corollary}
 	\label{corollary:C-alpha-symmetry}
@@ -1169,7 +1169,7 @@ we can remove the length restriction on \(\sigma\) and \(\pi\) above.
 
 \subsection{ASEP polynomials}\label{sec:mlqs}
 
-In \cite{CMW22}, the authors introduce the ASEP polynomial \(F_\alpha(\mathbf{x}; q, t)\),
+In \cite{CMW22}, the authors introduce the ASEP polynomials \(F_\alpha(\mathbf{x}; q, t)\),
 which are weight-generating functions for multiline queues with bottom row \(\alpha\).
 A key result from their work is the following proposition.
 
@@ -1223,18 +1223,18 @@ Finally, for a partition \(\lambda=\composition{\lambda_1,\ldots,\lambda_n}\), i
 	\label{eq:P in Es}
 	P_{\lambda}(\mathbf{x};q,t)
 	=
-	\sum_{\mu\in S_n\permact \lambda}
+	\sum_{\mu\in \sym{n}\permact \lambda}
 	E_{\inc(\lambda)}^{\sigma_\mu}(\mathbf{x};q,t),
 \end{equation}
-where \(S_n\permact \lambda\) is the set of rearrangements of \(\lambda\), \(\inc(\lambda)=(\lambda_n,\ldots,\lambda_1)\), and \(\sigma_\mu\) is the longest permutation that rearranges \(\inc(\lambda)\) into \(\mu\).
+where \(\sym{n}\permact \lambda\) is the set of rearrangements of \(\lambda\), \(\inc(\lambda)=(\lambda_n,\ldots,\lambda_1)\), and \(\sigma_\mu\) is the longest permutation that rearranges \(\inc(\lambda)\) into \(\mu\).
 
 \Cref{corollary:partition-antipartition-symmetry} allows us to rewrite \eqref{eq:P in Es} without the length restriction on \(\sigma_\mu\).
 \begin{corollary}
 	Let \(\lambda=\composition{\lambda_1,\ldots,\lambda_n}\) be a partition. Then the symmetric Macdonald polynomial satisfies
 	\begin{equation*}
 		P_\lambda(\mathbf{x};q,t)
-		=\sum_{\mu\in S_n\cdot\lambda}
+		=\sum_{\mu\in \sym{n}\permact\lambda}
 		E_{\inc(\lambda)}^{\sigma_\mu}(\mathbf{x};q,t),
 	\end{equation*}
-	where \(\sigma_\mu\in S_n\) is any permutation such that \(\sigma_\mu\permact \inc(\lambda)=\mu\).
+	where \(\sigma_\mu\in \sym{n}\) is any permutation such that \(\sigma_\mu\permact \inc(\lambda)=\mu\).
 \end{corollary}

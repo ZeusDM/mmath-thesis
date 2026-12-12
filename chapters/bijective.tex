@@ -34,7 +34,7 @@ we prove \Cref{theorem:three-term}, which gives an identity for permuted-basemen
 whenever \(\alpha_i > \alpha_{i+1}\), where \(c_{\alpha, \sigma, i}(q, t)\) is an explicit rational function in \(q\) and \(t\).
 
 We present a bijective proof of \eqref{eq:three-term-intro}.
-We use the bijection \(\phi\) on non-augmented fillings from \Cref{sec:bijective-non-augmented} and an auxiliary bijection \(\psi\) as a building blocks for a bijection on augmented fillings that implies \eqref{eq:three-term-intro}.
+We use the bijection \(\phi\) on non-augmented fillings from \Cref{sec:bijective-non-augmented} and an auxiliary bijection \(\psi\) as building blocks for a bijection on augmented fillings that implies \eqref{eq:three-term-intro}.
 
 \section{Bijections on non-augmented fillings and the rearrangement property of \texorpdfstring{\(\tilde{H}_\mu\)}{H̃μ}} \label{sec:bijective-non-augmented}
 
@@ -177,10 +177,10 @@ Before proceeding, we prove some properties of \(\ind{{}}\) when applied to four
 \end{proposition}
 
 \begin{proof}
-    Since \(\ind{x, y} \in \{0, 1\}\) for all \(x, y \in \mathcal{A}\), it's immediate that the expression only take values in \(\{-2, -1, 0, 1, 2\}\).
+    Since \(\ind{x, y} \in \{0, 1\}\) for all \(x, y \in \mathcal{A}\), it's immediate that the expression only takes values in \(\{-2, -1, 0, 1, 2\}\).
     For its absolute value to be \(2\), we need \(\ind{a, d} = \ind{b, c} = 1 - \ind{a, c} = 1 - \ind{b, d}\).
     This implies that \(a \geq d \geq b \geq c \geq a\) or \(a \leq d \leq b \leq c \leq a\); either way, we get \(a = b = c = d\), for which the expression evaluates to \(0\), a contradiction.
-    Thus, the expression only take values in \(\{-1, 0, 1\}\).
+    Thus, the expression only takes values in \(\{-1, 0, 1\}\).
 \end{proof}
 
 For distinct elements \(a, b, c, d \in \mathcal{A}\), the value of \(\ind{a, d} + \ind{b, c} - \ind{a, c} - \ind{b, d}\) equals \(0\) if and only if, when placing the four elements on a line in increasing order and drawing arcs between \(a\) and \(b\), and between \(c\) and \(d\), the arcs do not cross.
@@ -463,7 +463,7 @@ In all cases, the values \(\ind{c, d, f}\) and \(\ind{e, a, b}\) are uniquely de
     whose result is true if and only if an odd number of its operands are true.
 \end{definition}
 
-To make things explicitly, both \(\phi\) and \(\psi\) swap a non-bottommost block if and only if \(\ind{c, d, f} \neq \ind{e, a, b}\).
+To make things explicit, both \(\phi\) and \(\psi\) swap a non-bottommost block if and only if \(\ind{c, d, f} \neq \ind{e, a, b}\).
 The difference is in the bottommost block, which \(\phi\) swaps if and only if \(\ind{c, d} \neq \ind{e, a, b}\),
 while \(\psi\) swaps it if and only if \(\ind{c, d} = \ind{e, a, b}\).
 
@@ -508,7 +508,7 @@ while \(\psi\) swaps it if and only if \(\ind{c, d} = \ind{e, a, b}\).
 		\node at (1.5, 1.5) {\(6\)};
 		\node at (0.5, 1.5) {\(4\)};
 		\draw[decorate, decoration={brace, amplitude=5pt, mirror, raise=5pt}] (2, 5.1) -- (2, 6.9) node[midway, anchor=west, xshift=10pt] {not swapped, since \(\ind{4, 1, 5} = 1 = \ind{3, 2, 5}\)};
-		\draw[decorate, decoration={brace, amplitude=5pt, mirror, raise=5pt}] (2, 2.1) -- (2, 4.9) node[midway, anchor=west, xshift=10pt] {swapped, since \(\ind{2, 5, 8} = 0 \neq 1 = \ind{3, 7, 4}\)};
+		\draw[decorate, decoration={brace, amplitude=5pt, mirror, raise=5pt}] (2, 2.1) -- (2, 4.9) node[midway, anchor=west, xshift=10pt] {swapped, since \(\ind{4, 5, 8} = 0 \neq 1 = \ind{3, 7, 4}\)};
 		\draw[decorate, decoration={brace, amplitude=5pt, mirror, raise=5pt}] (2, 1.1) -- (2, 1.9) node[midway, anchor=west, xshift=10pt] {not swapped, since \(\ind{4, 6, \infty} = 0 = \ind{7, 4, 6}\)};
 	\end{tikzpicture}
 	\caption{Columns \(i\) and \(i+1\) of the filling \(U\) derived from the filling \(T\) in \cref{fig:blocks}.}
@@ -710,7 +710,7 @@ The row-by-row algorithm may be described recursively instead of iteratively.
 Let \(T \in \Fill(\alpha)\) with \(h = \min(\alpha_i, \alpha_{i+1})\).
 Assign the coin value of row \(1\) to be \(\coinphi\) if computing \(U = \phi(T)\), or \(\coinpsi\) if computing \(U = \psi(T)\).
 If \(h=1\), then assign the label of this row according to Base~I or~II.
-Otherwise, assign the label of row \(1\) and the coin value of row \(2\) according one of Cases~I--IV.
+Otherwise, assign the label of row \(1\) and the coin value of row \(2\) according to one of Cases~I--IV.
 Remove the first row to obtain the sub-filling \(T'\), and apply the algorithm recursively to \(T'\) with this new coin value, obtaining the labels for rows \(2,\dots, h\).
 Once all labels are determined, construct \(U\) in a final pass by applying the rules for \(\labelN,\labelS,\labelC\) as before.
 
@@ -719,7 +719,7 @@ This recursive interpretation is particularly useful for proving properties abou
 
 \subsection{Equivalence of the two definitions} \label{subsec:equivalence-of-definitions}
 
-In this subsection, we show that the block structure algorthm and the row-by-row algorithm define the same bijections \(\phi\) and \(\psi\).
+In this subsection, we show that the block structure algorithm and the row-by-row algorithm define the same bijections \(\phi\) and \(\psi\).
 We achieve this goal by applying the row-by-row algorithm and analyzing its behavior on each block.
 
 \begin{proposition} \label{prop:equivalence-of-definitions}
@@ -768,7 +768,7 @@ We achieve this goal by applying the row-by-row algorithm and analyzing its beha
     \begin{equation} \label{eq:label-r2}
         \operatorname{label}_{r_2} = \labelS
         \quad \text{if and only if} \quad
-        (\ind{e, a} - \ind{e, b} = 0) \mathbin{\mathrm{xor}} (\operatorname{coin}_{r_2} = \coinpsi),
+        (\ind{e, a} - \ind{e, b} \neq 0) \mathbin{\mathrm{xor}} (\operatorname{coin}_{r_2} = \coinpsi),
     \end{equation}
     where \(\mathbin{\mathrm{xor}}\) denotes the exclusive or operation, whose result is true if and only if an odd number of its operands are true.
 
@@ -776,10 +776,10 @@ We achieve this goal by applying the row-by-row algorithm and analyzing its beha
     we have
     \begin{align*}
         \operatorname{label}_{r_2} = \labelS
-        &\iff (\ind{e, a} - \ind{e, b} = 0) \mathbin{\mathrm{xor}} (\operatorname{coin}_{r_2} = \operatorname{coin}_{r_1} ) \mathbin{\mathrm{xor}} (\operatorname{coin}_{r_1} = \coinphi) \\
-        &\iff (\ind{e, a} - \ind{e, b} = 0) \mathbin{\mathrm{xor}} (\ind{a, b} - \ind{c, d} = 0) \mathbin{\mathrm{xor}} (\ind{c, f} - \ind{d, f} = 0) \\
+        &\iff (\ind{e, a} - \ind{e, b} \neq 0) \mathbin{\mathrm{xor}} (\operatorname{coin}_{r_2} = \operatorname{coin}_{r_1} ) \mathbin{\mathrm{xor}} (\operatorname{coin}_{r_1} = \coinphi) \\
+        &\iff (\ind{e, a} - \ind{e, b} \neq 0) \mathbin{\mathrm{xor}} (\ind{a, b} - \ind{c, d} = 0) \mathbin{\mathrm{xor}} (\ind{c, f} - \ind{d, f} = 0) \\
         &\iff \ind{e, a} - \ind{e, b} + \ind{a, b} - \ind{c, d} + \ind{c, f} - \ind{d, f} \equiv 1 \pmod{2} \\
-        &\iff \ind{e, a, b} \neq \ind{c, d, f}.
+        &\iff \ind{e, a, b} \neq \ind{c, d, f},
     \end{align*}
     which is the same swapping condition as in \Cref{def:phi-via-blocks}.
     Therefore, the two definitions of \(\phi\) are equivalent.
@@ -789,13 +789,13 @@ We achieve this goal by applying the row-by-row algorithm and analyzing its beha
     \begin{equation*}
         \operatorname{coin}_{r_1} = \coinphi
         \quad \text{if and only if} \quad
-        (\ind{c, f_1} - \ind{d, f_1} = 0) \mathrel{\text{xor}} (r_1 = 1),
+        (\ind{c, f} - \ind{d, f} = 0) \mathrel{\text{xor}} (r_1 = 1),
     \end{equation*}
     while \eqref{eq:coin-r2-coin-r1} and \eqref{eq:label-r2} remain unchanged.
     Therefore, the conclusion becomes
     \begin{equation*}
         \operatorname{label}_{r_2} = \labelS
-        \iff (\ind{e_1, a, b} \neq \ind{c, d, f_1}) \mathbin{\mathrm{xor}} (r_1 = 1),
+        \iff (\ind{e, a, b} \neq \ind{c, d, f}) \mathbin{\mathrm{xor}} (r_1 = 1),
     \end{equation*}
     which is the same swapping condition as in \Cref{def:psi-via-blocks}.
     Therefore, the two definitions of \(\psi\) are equivalent.
@@ -888,7 +888,7 @@ Given a box \(u = (j, r)\), let \(s_i \cdot u = (s_i(j), r)\) be the box obtaine
         \arm_{\alpha}(i, r) = |\{j < i : \alpha_j \in \interval{r-1, \alpha_i - 1}\}| + |\{j > i : \alpha_j \in \interval{r, \alpha_i}\}|.
     \end{equation*}
     Let \(\chi_S(x)\) be the indicator function that is \(1\) if \(x \in S\) and \(0\) otherwise.
-    Therefore, for all both quantities, the contribution from \(j < i\) is
+    Therefore, for both quantities, the contribution from \(j < i\) is
     \begin{equation*}
         \chi_{\interval{r-1, \alpha_i - 1}}(\alpha_j) + \chi_{\interval{r', \alpha_{i+1} - 1}}(\alpha_j) =
         \chi_{\interval{r-1, \alpha_{i+1} - 1}}(\alpha_j) + \chi_{\interval{r', \alpha_i - 1}}(\alpha_j),
@@ -937,7 +937,7 @@ We provide an alternative proof using the block structure algorithm, which is sp
     Let \(r \in \interval{2, \alpha_{i+1}}\) be a balanced row in \(T\).
     Let \(a = T(i, r)\), \(b = T(i+1, r)\), \(c = T(i, r-1)\), and \(d = T(i+1, r-1)\).
     The number of descents at row \(r\) in \(T\) is \(\ind{a, c} + \ind{b, d} \in \{0, 2\}\).
-    On the one hand, if rows \(r\) and \(r-1\) have the same swapping behavior in \(T\) and \(U\), then number of descents at row \(r\) in \(U\) is also \(\ind{a, c} + \ind{b, d}\), the same as in \(T\).
+    On the one hand, if rows \(r\) and \(r-1\) have the same swapping behavior in \(T\) and \(U\), then the number of descents at row \(r\) in \(U\) is also \(\ind{a, c} + \ind{b, d}\), the same as in \(T\).
     On the other hand, if rows \(r\) and \(r-1\) have different swapping behavior between \(T\) and \(U\), 
     then \(r\) and \(r-1\) are not intertwined in \(T\),
     so \(\ind{a, c} + \ind{b, d} = \ind{a, d} + \ind{b, c}\).
@@ -1074,7 +1074,7 @@ We provide an alternative proof using the block structure algorithm, which is sp
     and the box \((i, \alpha_{i+1} + 1)\) is a descent of \(T\) if and only if the box \((i+1, \alpha_{i+1} + 1)\) is a descent of \(U\), so their contributions to \(\maj(B; T)\) and \(\maj(B; U)\) are equal (both zero or both \(\alpha_i - \alpha_{i+1}\)).
     Assume both are false.
     If \(\ind{a, b} = \ind{c, d} = 0\),
-    the we have \(\ind{e, a} = 1\) and \(\ind{e, b} = 0\),
+    then we have \(\ind{e, a} = 1\) and \(\ind{e, b} = 0\),
     so the box \((i, \alpha_{i+1} + 1)\) is a descent of \(T\) while the box \((i+1, \alpha_{i+1} + 1)\) is not a descent of \(U\),
     contributing \(\alpha_i - \alpha_{i+1}\) to \(\maj(B; T)\) and \(0\) to \(\maj(B; U)\).
     Moreover, since \(\ind{c, f} \neq \ind{d, f}\), row \(r_1\) is assigned to \(B\) and is unbalanced to the side of the largest of \(c\) and \(d\), which is \(d\) since \(\ind{c, d} = 0\), so row \(r_1\) is right-unbalanced.
@@ -1159,7 +1159,7 @@ We provide an alternative proof using the block structure algorithm, which is sp
 \begin{proof}[Proof of \eqref{eq:phi-inv}]
     Without loss of generality, assume that \(\alpha_i > \alpha_{i+1}\).
     Let \(T \in \Fill(\alpha)\) and \(U = \phi(T)\).
-    Let \(\beta = \composition{0, \dots, 0, \alpha_{i+1}, \alpha_{i+1}, 0, \dots, 0}\).
+    Let \(\beta = \composition{0, \dots, 0, \alpha_{i}, \alpha_{i+1}, 0, \dots, 0}\).
     Let \(T_1 \in \Fill(\beta)\) and \(U_1 \in \Fill(s_i \permact \beta)\) be the fillings obtained from \(T\) and \(U\) by restricting to columns \(i\) and \(i+1\).
 
     Using \Cref{prop:inv-via-inversion-pairs},
@@ -1204,7 +1204,7 @@ We provide an alternative proof using the block structure algorithm, which is sp
         \arm_{s_i \permact \alpha}'(u) = \arm_{s_i \permact \alpha}(u) - \arm_{s_i \permact \beta}(u),
     \end{equation*}
     which are the contributions to the arm lengths from boxes not in columns \(i\) or \(i+1\).
-    This implies that \(\arm{\alpha}'(u) = \arm{s_i \permact \alpha}'(s_i \cdot u)\) for all boxes \(u \in \dg(\beta)\).
+    This implies that \(\arm_{\alpha}'(u) = \arm_{s_i \permact \alpha}'(s_i \cdot u)\) for all boxes \(u \in \dg(\beta)\).
     We prove that 
     \begin{equation} \label{eq:arm-prime-descent-sum}
         \sum_{u \in \Des(T) \cap \dg(\beta)} \arm_{\alpha}'(u)
@@ -1214,7 +1214,7 @@ We provide an alternative proof using the block structure algorithm, which is sp
     \end{equation}
 
     Consider the definitions of balanced rows, left-unbalanced rows, right-unbalanced, assignment of rows to blocks in the proof of \eqref{eq:phi-maj}.
-    Consider a block \(B = [r_1, r_2]\) in \(T\), and let's analyse the contributions to each side of \eqref{eq:arm-prime-descent-sum} from descents assigned to \(B\).
+    Consider a block \(B = [r_1, r_2]\) in \(T\), and let's analyze the contributions to each side of \eqref{eq:arm-prime-descent-sum} from descents assigned to \(B\).
 
     If \(B\) is swapped between \(T\) and \(U\),
     then for each descent \(u\) in \(T\) assigned to \(B\), the box \(s_i \cdot u\) is a descent in \(U\) assigned to \(B\), and vice versa.
@@ -1249,13 +1249,13 @@ We provide an alternative proof using the block structure algorithm, which is sp
             \left|\{ j < i : \alpha_j + 1 \in \interval{\alpha_{i+1} + 1, \alpha_i} \}\right| +
             \left|\{ j > i+1 : \alpha_j \in \interval{\alpha_{i+1} + 1, \alpha_i} \}\right| \\
             &=
-            \left|\{ j < i : \alpha_j + 1 \in \interval{r, \alpha_{i+1}} \}\right| +
-            \left|\{ j > i+1 : \alpha_j \in \interval{r, \alpha_{i+1}} \}\right| \\
+            \left|\{ j < i : \alpha_j + 1 \in \interval{r, \alpha_{i}} \}\right| +
+            \left|\{ j > i+1 : \alpha_j \in \interval{r, \alpha_{i}} \}\right| \\
             &=
             \arm_{s_i \permact \alpha}'(i+1, r),
             \end{aligned}
         \end{multline*}
-        so the contributions to each side of \eqref{eq:arm-prime-descent-sum} from the extra left-unbalanced row \(r\) and the row \(\alpha_{i+1} + 1\) are equal.
+        so the contributions to each side of \eqref{eq:arm-prime-descent-sum} from the extra right-unbalanced row \(r\) and the row \(\alpha_{i+1} + 1\) are equal.
         \item There is one extra left-unbalanced row \(r\) assigned to \(B\), the box \((i, \alpha_{i+1} + 1)\) is not a descent of \(T\), and the box \((i+1, \alpha_{i+1} + 1)\) is a descent of \(U\).
         In this case, we check that
         \begin{align*}
@@ -1311,7 +1311,7 @@ We provide an alternative proof using the block structure algorithm, which is sp
     Note that this associates each triple in \(T_1\) to exactly one block, and similarly for \(U_1\).
     For each \(r \in \interval{r_1+1, r_2}\),
     since rows \(r\) and \(r-1\) are intertwined,
-    the triple \(a_r\) in \(T\) has the same inversion type as the triple \(b_{r+1}\) in \(U\).
+    the triple \(a_r\) in \(T\) has the same inversion type as the triple \(b_{r-1}\) in \(U\).
     Finally, for the remaining unmatched triples \(a_{r_1}\) in \(T\) and \(b_{r_2}\) in \(U\), the condition determining whether the block is swapped ensures that the triples \(a_{r_1}\) in \(T\) and \(b_{r_2}\) in \(U\) also have the same inversion type.
     Therefore, the contributions to \(\inv(T_1)\) and \(\inv(U_1)\) from each block are equal, and consequently, \(\inv(T_1) = \inv(U_1)\).
 \end{proof}
@@ -1389,7 +1389,7 @@ We provide an alternative proof using the block-by-block algorithm.
     \(\ind{e, a} = \ind{e, b}\) implies that row \(r_2 + 1\) is not assigned to \(B\).
     If \(\ind{c, d} = 0\) and \(\ind{a, b} = 1\),
     as in the proof of \Cref{thm:phi-maj-inv},
-    there is exaclty one more left-unbalanced row than right-unbalanced rows among rows \(2\) through \(r_2\),
+    there is exactly one more left-unbalanced row than right-unbalanced rows among rows \(2\) through \(r_2\),
     so we can pair each right-unbalanced row assigned to \(B\) with a unique left-unbalanced row assigned to \(B\).
     By \Cref{lem:leg-cancelation},
     the contributions to \(\maj(T)\) and \(\maj(U)\) from each such pair are equal.
@@ -1399,7 +1399,7 @@ We provide an alternative proof using the block-by-block algorithm.
         \maj(T) - \maj(U) = (\alpha_{i} - r + 1) - (\alpha_{i+1} - r + 1) = \alpha_i - \alpha_{i+1} = L + 1,
     \end{equation*}
     which agrees with the fourth case of the theorem.
-    The analysis for \(\ind{c, d} = 1\) and \(\ind{a, b} = 0\) is analogous, changing the roles of left-unbalanced and right-unbalanced rows,
+    The analysis for \(\ind{c, d} = 1\) and \(\ind{a, b} = 0\) is analogous, changing the roles of left-unbalanced and right-unbalanced rows;
     the computation for \(\maj(T) - \maj(U)\) gives \(-(L + 1)\),
     which agrees with the first case of the theorem.
 
@@ -1517,9 +1517,9 @@ We provide an alternative proof using the block-by-block algorithm.
     \end{multline*}
     In summary, we have
     \begin{equation} \label{eq:arm-prime-descent-sum-bottommost}
-        \sum_{u \in \Des(T)} \arm_{\alpha}'(u)
+        \sum_{u \in \Des(T_1)} \arm_{\alpha}'(u)
         -
-        \sum_{u \in \Des(U)} \arm_{s_i \permact \alpha}'(u)
+        \sum_{u \in \Des(U_1)} \arm_{s_i \permact \alpha}'(u)
         =
         \begin{cases}
             0, & \text{if } \ind{{T(i,1)}, {T(i+1,1)}} \neq \ind{{U(i,1)}, {U(i+1,1)}}, \\
@@ -1565,7 +1565,7 @@ We adapt the bijections \(\phi\) and \(\psi\) from \Cref{sec:bijective-non-augme
         t^{\rho(\alpha, \sigma, i)}
 		\frac{(1 - t)}{(1 - q^{L + 1} t^{A + 1})}
         \right)
-		E_{s_i \permact \alpha}^{\sigma}(\mathbf{x}; q, t).
+		E_{s_i \permact \alpha}^{\sigma}(\mathbf{x}; q, t),
 	\end{equation*}
 	where \(L = \leg(u) = \alpha_i - \alpha_{i+1} - 1\) and \(A = \arm(u)\) for \(u = (i, \alpha_{i+1} + 1) \in \dg(\alpha)\), and \(\rho(\alpha, \sigma, i) = \twinv(s_i \permact \alpha, \sigma) - \twinv(\alpha, \sigma)\).
 \end{theorem}
@@ -1628,7 +1628,7 @@ so the basement of \(U\) might be \(\sigma\) or \(\sigma s_i\).
 Define the injection \(\phi \colon \Fill(\alpha, \sigma) \to \Fill(s_i \permact \alpha, \sigma) \cup \Fill(s_i \permact \alpha, \sigma s_i)\) by applying the bijection \(\phi\) to the non-augmented filling \(T'\) corresponding to \(T\), and then identifying the result with an augmented filling \(U\).
 Similarly, define the injection \(\psi \colon \Fill(\alpha, \sigma) \to \Fill(s_i \permact \alpha, \sigma) \cup \Fill(s_i \permact \alpha, \sigma s_i)\) by applying the bijection \(\psi\) to the non-augmented filling \(T'\) corresponding to \(T\), and then identifying the result with an augmented filling \(U\).
 
-We have immediate coloraries of \Cref{thm:phi-maj-inv} and \Cref{thm:psi-maj-inv}.
+We have immediate corollaries of \Cref{thm:phi-maj-inv} and \Cref{thm:psi-maj-inv}.
 \begin{corollary} \label{cor:phi-symcoinv}
     For any \(T \in \Fill(\alpha, \sigma)\) and \(U = \phi(T)\), we have
     \begin{equation*}
@@ -1743,7 +1743,7 @@ Together with \(\alpha_i > \alpha_{i+1}\), we compute that in this case
         +
         t^{\rho(\alpha,\sigma,i)} (1 - t) t^{-\rho(\alpha,\sigma,i)} q^{L+1} t^{A+1} \wt(T) \\
         &=
-        \left( 1 - q^{L+1} t^{A+1} + (1 - t) q^{L+1} t^{A+2} \right) \wt(T) \\
+        \left( 1 - q^{L+1} t^{A+1} + (1 - t) q^{L+1} t^{A+1} \right) \wt(T) \\
         &=
         \left( 1 - q^{L+1} t^{A+2} \right) \wt(T).
         \end{aligned}
@@ -1777,7 +1777,7 @@ Together with \(\alpha_i > \alpha_{i+1}\), we compute that in this case
 \end{proof}
 
 \begin{corollary} \label{cor:three-term-a}
-    Let \(\alpha\) be a composition such that \(\alpha_i > \alpha_{i+1}\) and \(\sigma \in S_n\) such that \(\sigma_i > \sigma_{i+1}\).
+    Let \(\alpha\) be a composition such that \(\alpha_i > \alpha_{i+1}\) and \(\sigma \in \sym{n}\) such that \(\sigma_i > \sigma_{i+1}\).
     Then,
     \begin{equation} \label{eq:three-term-a-integral}
         \left( 1 - q^{L+1} t^{A + 2} \right) \mathcal{E}_{\alpha}^\sigma
@@ -1794,20 +1794,20 @@ Together with \(\alpha_i > \alpha_{i+1}\), we compute that in this case
 \end{proof}
 
 \begin{theorem} \label{thm:three-term-a-non-integral}
-    Let \(\alpha\) be a composition such that \(\alpha_i > \alpha_{i+1}\) and \(\sigma \in S_n\) such that \(\sigma_i > \sigma_{i+1}\).
+    Let \(\alpha\) be a composition such that \(\alpha_i > \alpha_{i+1}\) and \(\sigma \in \sym{n}\) such that \(\sigma_i > \sigma_{i+1}\).
     Then,
     \begin{equation} \label{eq:three-term-a-non-integral}
         E_{\alpha}^\sigma(X;q;t)
         =
         E_{s_i \permact \alpha}^{\sigma s_i}(X;q;t)
         +
-        t^{\rho(\alpha,\sigma,i)}\frac{1-t}{1-q^{L+1}t^{A+1}}E_{s_i \permact \alpha}^\sigma(X;q;t)
+        t^{\rho(\alpha,\sigma,i)}\frac{1-t}{1-q^{L+1}t^{A+1}}E_{s_i \permact \alpha}^\sigma(X;q;t),
     \end{equation}
     where \(L = \leg(u) = \alpha_i - \alpha_{i+1} - 1\) and \(A = \arm(u)\) for \(u = (i,\alpha_{i+1} +1)\in\dg(\alpha)\).
 \end{theorem}
 
 \begin{proof}
-    The result follows from \Cref{lem:three-term-bijective-a} by dividing both sides of \eqref{eq:three-term-a-integral} by the appropriate factor to convert the integral forms to non-integral forms.
+    The result follows from \Cref{cor:three-term-a} by dividing both sides of \eqref{eq:three-term-a-integral} by the appropriate factor to convert the integral forms to non-integral forms.
 \end{proof}
 
 % -------
@@ -1928,14 +1928,14 @@ Together with \(\alpha_i > \alpha_{i+1}\), we compute that in this case
 \end{proof}
 
 \begin{theorem} \label{thm:three-term-b-non-integral}
-    Let \(\alpha\) be a composition such that \(\alpha_i > \alpha_{i+1}\) and \(\sigma \in S_n\) such that \(\sigma_i < \sigma_{i+1}\).
+    Let \(\alpha\) be a composition such that \(\alpha_i > \alpha_{i+1}\) and \(\sigma \in \sym{n}\) such that \(\sigma_i < \sigma_{i+1}\).
     Then,
     \begin{equation} \label{eq:three-term-b-non-integral}
-        E_{\alpha}^\sigma(X;q;t)=E_{s_i \permact \alpha}^{\sigma s_i}(X;q;t)+(q^{L+1}t^{A+1})t^{\rho(\alpha,\sigma,i)}\frac{1-t}{1-q^{L+1}t^{A+1}}E_{s_i \permact \alpha}^\sigma(X;q;t)
+        E_{\alpha}^\sigma(X;q;t)=E_{s_i \permact \alpha}^{\sigma s_i}(X;q;t)+(q^{L+1}t^{A+1})t^{\rho(\alpha,\sigma,i)}\frac{1-t}{1-q^{L+1}t^{A+1}}E_{s_i \permact \alpha}^\sigma(X;q;t),
     \end{equation}
     where \(L = \leg(u) = \alpha_i - \alpha_{i+1} - 1\) and \(A = \arm(u)\) for \(u = (i,\alpha_{i+1} +1)\in\dg(\alpha)\).
 \end{theorem}
 
 \begin{proof}
-    The result follows from \Cref{lem:three-term-bijective-b} by dividing both sides of \eqref{eq:three-term-b-integral} by the appropriate factor to convert the integral forms to non-integral forms.
+    The result follows from \Cref{cor:three-term-b} by dividing both sides of \eqref{eq:three-term-b-integral} by the appropriate factor to convert the integral forms to non-integral forms.
 \end{proof}
